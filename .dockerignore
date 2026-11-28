@@ -1,0 +1,12 @@
+node_modules
+web/dist
+data
+.env
+.env.*
+*.log
+.git
+.gitignore
+scripts
+README.md
+Dockerfile
+.dockerignore
