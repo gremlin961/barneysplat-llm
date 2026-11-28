@@ -1,0 +1,40 @@
+schema: spec-driven
+
+# Project context (optional)
+# Add only constraints that should guide OpenSpec artifacts and workflows.
+# Include constraints an agent cannot infer by reading the code.
+# Keep general project documentation and discoverable codebase facts out.
+context: |
+  BARNEYSPLAT! is a faithful remake of the 1993 BBS door game, rebuilt as a
+  birthday gift for the user's best friend Matt — keep the title-screen
+  dedication subtitle intact.
+  The LLM endpoint is the user's own Open WebUI (vLLM, GLM 5.3 Flash) behind
+  Cloudflare; production deploys to a Raspberry Pi 5 (linux/arm64) via the
+  Docker Hub image gremlin961/barney-splat and a Cloudflare tunnel.
+  The server is the SOLE authority over game state: LLM output must always be
+  sanitized and validated before it mutates state. Never trust streamed text
+  for scoring or status changes.
+  Tone is non-negotiable: crude 1993 anti-Barney satire with cartoon logic —
+  no realistic gore, no sexual content, no real drug recipes.
+  Dev machine runs Node 24 via nvm (~/.nvm/versions/node/v24.16.0/bin).
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+rules:
+  proposal:
+    - State explicitly what is out of scope
+    - Keep the 1993 door-game spirit in any user-facing feature
+  tasks:
+    - Every task that touches game state must preserve server-side authority
+
+# Per-operation guidance (optional)
+# Add advisory guidance for how apply and archive work should be conducted.
+# This is separate from artifact rules above.
+# Example:
+#   operations:
+#     apply:
+#       guidance:
+#         - Keep test summaries concise
+#     archive:
+#       guidance:
+#         - Summarize the archive outcome before finishing

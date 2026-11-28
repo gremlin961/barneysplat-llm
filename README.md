@@ -79,6 +79,23 @@ web/             React + Vite frontend (CRT terminal UI)
 data/            scores.json + events.json (gitignored)
 ```
 
+## Development (Spec-Driven)
+
+This project follows spec-driven development with [OpenSpec](https://github.com/Fission-AI/OpenSpec):
+
+- `openspec/specs/` — the current truth: one spec per capability (game engine, LLM storytelling, streaming API, player identity, high scores, custom events, terminal UI, deployment), each with testable requirements and WHEN/THEN scenarios.
+- `openspec/changes/` — in-flight work; each change gets a proposal, design, spec deltas, and tasks before implementation, and is archived back into the specs when complete.
+
+Workflow for any new feature or fix:
+
+```bash
+openspec propose "describe the change"    # generates the full change proposal
+# ... implement the tasks ...
+openspec archive <change-id>              # folds the deltas into specs/
+```
+
+Validate specs any time with `openspec validate --specs --strict`.
+
 ## Notes
 
 - Tone is faithful 1993 dark satire with cartoon logic — no realistic gore, no real drug recipes; the kids squeal "EEEEE!" like the original.
